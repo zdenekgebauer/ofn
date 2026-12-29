@@ -26,14 +26,19 @@ final class Documents
         $document = new JsonLdGenerator()->generate($entity);
         self::$schemaValidator ??= new SchemaValidator(Official::DIRECTORY);
         Assert::assertEquals([], self::$schemaValidator->validate($document, $entity::class));
+        self::save($name, $document);
+
+        $data = json_decode($document, true);
+
+        return is_array($data) ? $data : throw new \UnexpectedValueException($name);
+    }
+
+    public static function save(string $name, string $document): void
+    {
         if (!is_dir(self::DIRECTORY)) {
             mkdir(self::DIRECTORY);
         }
 
         file_put_contents(self::DIRECTORY . '/' . $name . '.jsonld', $document);
-
-        $data = json_decode($document, true);
-
-        return is_array($data) ? $data : throw new \UnexpectedValueException($name);
     }
 }

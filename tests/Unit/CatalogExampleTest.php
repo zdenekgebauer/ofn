@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ZdenekGebauer\Ofn;
 
 use Codeception\Test\Unit;
+use Tests\Support\Documents;
 use Tests\Support\Official;
 use Tests\Support\SchemaReader;
 use Tests\Support\UnitTester;
@@ -34,7 +35,7 @@ class CatalogExampleTest extends Unit
         foreach ((array)glob($directory . '/*') as $file) {
             $content = (string)file_get_contents((string)$file);
             unlink((string)$file);
-            file_put_contents(__DIR__ . '/../_output/documents/katalog-' . basename((string)$file), $content);
+            Documents::save('katalog-' . basename((string)$file, '.jsonld'), $content);
             $record = json_decode($content, true);
             $this->tester->assertIsArray($record);
             $iri = $record['iri'] ?? '';
