@@ -84,7 +84,7 @@ class SchemaValidatorTest extends Unit
         $code = 'spl_autoload_register(static function (string $class): void {'
             . ' $file = "/src/" . str_replace(["ZdenekGebauer\\\\Ofn\\\\", "\\\\"], ["", "/"], $class) . ".php";'
             . ' if (is_file(getcwd() . $file)) { require getcwd() . $file; } });'
-            . ' try { new ZdenekGebauer\Ofn\SchemaValidator("."); }'
+            . ' try { new ' . SchemaValidator::class . '("."); }'
             . ' catch (RuntimeException $exception) { echo $exception->getMessage(); }';
         $root = escapeshellarg(dirname(__DIR__, 2));
         $output = shell_exec('cd ' . $root . ' && ' . escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($code));
