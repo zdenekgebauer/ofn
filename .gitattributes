@@ -1,0 +1,19 @@
+*.phar -diff
+*.php diff=php
+*.php text eol=lf
+.editorconfig export-ignore
+.gitattributes export-ignore
+.github export-ignore
+.gitignore export-ignore
+.lando.yml export-ignore
+AGENTS.md export-ignore
+README.md export-ignore
+build export-ignore
+codeception*.yml export-ignore
+composer-dependency-analyser.php export-ignore
+ecs.php export-ignore
+infection.json5 export-ignore
+openspec export-ignore
+rector.php export-ignore
+tests export-ignore
+tests/Support/Data/ofn/** -text

@@ -1,0 +1,12 @@
+{
+  "name": "ofn-jsonld-check",
+  "description": "Development check: converts generated documents to RDF and reports lost keys",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "jsonld": "^9.0.0"
+  }
+}

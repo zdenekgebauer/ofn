@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - composer-dependency-analyser
+          - ecs check --no-progress-bar
+          - phpstan analyze -c build/phpstan.neon --no-progress --error-format=raw
+          - rector --dry-run --no-progress-bar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.6"
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      # phpstan and rector need the tester actions, which only codecept generates and git ignores
+      - run: php vendor/bin/codecept build
+      - run: php vendor/bin/${{ matrix.command }}
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.4", "8.5", "8.6"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - run: php vendor/bin/codecept build
+      - run: php vendor/bin/codecept run Unit
+      - uses: actions/upload-artifact@v4
+        if: matrix.php == '8.6'
+        with:
+          name: documents
+          path: tests/_output/documents
+
+  jsonld:
+    runs-on: ubuntu-latest
+    needs: tests
+    defaults:
+      run:
+        working-directory: build/jsonld
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: documents
+          path: tests/_output/documents
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node check.mjs

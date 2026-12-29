@@ -1,0 +1,81 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "@import": "https://ofn.gov.cz/věc/2020-07-01/kontexty/věc.jsonld",
+        "@propagate": true,
+        "nádoby": "https://slovník.gov.cz/datový/nádoby-na-tříděný-odpad/pojem/",
+        "Umístění": "dcterms:Location",
+        "Nádoba na tříděný odpad": {
+            "@id": "nádoby:nádoba-na-tříděný-odpad",
+            "@context": {
+                "@version": 1.1,
+                "typ_nádoby": {
+                    "@id": "nádoby:má-typ-nádoby",
+                    "@type": "xsd:string"
+                },
+                "objem": {
+                    "@id": "nádoby:má-objem",
+                    "@context": "https://ofn.gov.cz/základní-datové-typy/2020-07-01/kontexty/množství.jsonld"
+                },
+                "nejbližší_vývoz": {
+                    "@id": "nádoby:má-nejbližší-vývoz",
+                    "@context": "https://ofn.gov.cz/časová-specifikace/2020-07-01/kontexty/časová-specifikace.jsonld"
+                },
+                "správce": {
+                    "@id": "nádoby:má-správce",
+                    "@context": "https://ofn.gov.cz/lidé-a-osoby/2020-07-01/kontexty/člověk-či-osoba.jsonld"
+                },
+                "typ_tříděného_odpadu": {
+                    "@id": "nádoby:má-typ-tříděného-odpadu",
+                    "@type": "@id"
+                },
+                "četnost_vývozu": {
+                    "@id": "nádoby:má-četnost-vývozu",
+                    "@type": "@id"
+                },
+                "stanoviště_pro_nádoby": {
+                    "@id": "nádoby:má-stanoviště-pro-nádoby",
+                    "@context": {
+                        "Stanoviště pro nádoby na tříděný odpad": {
+                            "@id": "nádoby:stanoviště-pro-nádoby",
+                            "@context": {
+                                "@version": 1.1,
+                                "@import": "https://ofn.gov.cz/umístění/2020-07-01/kontexty/umístění.jsonld",
+                                "veřejná_přístupnost": {
+                                    "@id": "nádoby:je-veřejně-přístupné",
+                                    "@type": "xsd:boolean"
+                                },
+                                "počet_nádob": {
+                                    "@id": "nádoby:má-počet-nádob",
+                                    "@context": "https://ofn.gov.cz/základní-datové-typy/2020-07-01/kontexty/množství.jsonld"
+                                },
+                                "umístění": "@nest",
+                                "správce": {
+                                    "@id": "nádoby:správce",
+                                    "@context": "https://ofn.gov.cz/lidé-a-osoby/2020-07-01/kontexty/člověk-či-osoba.jsonld"
+                                }
+                            }
+                        }
+                    }
+                },
+                "svozová_oblast": {
+					"@id": "nádoby:má-svozovou-oblast",
+					"@context": {
+						"Svozová oblast": {
+							"@id": "nádoby:svozová-oblast",
+							"@context": {
+								"@version": 1.1,
+								"@import": "https://ofn.gov.cz/umístění/2020-07-01/kontexty/umístění.jsonld",
+								"umístění": "@nest",
+								"správce": {
+									"@id": "nádoby:správce",
+									"@context": "https://ofn.gov.cz/lidé-a-osoby/2020-07-01/kontexty/člověk-či-osoba.jsonld"
+								}
+							}
+						}	
+					}
+                }
+            }
+        }
+    }
+}

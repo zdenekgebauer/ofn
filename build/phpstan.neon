@@ -1,0 +1,23 @@
+includes:
+    - ../vendor/phpstan/phpstan-deprecation-rules/rules.neon
+    - ../vendor/phpstan/phpstan-strict-rules/rules.neon
+parameters:
+    paths:
+        - ../bin/
+        - ../examples/
+        - ../src/
+        - ../tests/
+    level: max
+    phpVersion:
+        min: 80400
+        max: 80699
+    tmpDir: cache/phpstan
+    bootstrapFiles:
+        - ../vendor/autoload.php
+    excludePaths:
+        # analysing the actor drops the @phpstan-assert of its generated trait, so no assert narrows a type
+        analyse:
+            - ../tests/Support/_generated/
+            - ../tests/Support/UnitTester.php
+        analyseAndScan:
+            - ../vendor/

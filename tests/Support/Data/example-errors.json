@@ -1,0 +1,28 @@
+{
+    "nádoby-na-tříděný-odpad/3.jsonld": {
+        "reason": "Druh odpadu není pole, umístění a adresa nemají klíč \"typ\".",
+        "errors": [
+            "/0/typ_tříděného_odpadu The data (string) must match the type: array",
+            "/0/stanoviště_pro_nádoby/0/umístění The data should match at least one schema",
+            "/1/typ_tříděného_odpadu The data (string) must match the type: array",
+            "/1/stanoviště_pro_nádoby/0/umístění The data should match at least one schema"
+        ]
+    },
+    "sběrné-dvory/2.jsonld": {
+        "reason": "E-mail nemá předponu \"mailto:\" a mobil \"tel:\".",
+        "errors": [
+            "/kontakt/email The data must match the 'iri' format",
+            "/kontakt/mobil The data must match the 'iri' format"
+        ]
+    },
+    "sběrné-dvory/3.jsonld": {
+        "reason": "E-mail nemá předponu \"mailto:\" a mobil \"tel:\", poplatek nemá klíč \"typ\".",
+        "errors": [
+            "/0/kontakt/email The data must match the 'iri' format",
+            "/0/kontakt/mobil The data must match the 'iri' format",
+            "/0/kontejner/1/poplatek/0 The required properties (typ) are missing",
+            "/1/kontakt/email The data must match the 'iri' format",
+            "/1/kontakt/mobil The data must match the 'iri' format"
+        ]
+    }
+}

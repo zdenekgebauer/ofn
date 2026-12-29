@@ -1,0 +1,61 @@
+{
+  "name" : "zdenekgebauer/ofn",
+  "description" : "Publish data by Czech open formal standards (Otevřené formální normy, OFN) as JSON-LD",
+  "type" : "library",
+  "license" : "MIT",
+  "keywords" : [
+    "php",
+    "OFN",
+    "JSON-LD",
+    "open data",
+    "otevřená data"
+  ],
+  "authors" : [
+    {
+      "name" : "Zdenek Gebauer",
+      "email" : "zdenek.gebauer@gmail.com"
+    }
+  ],
+  "minimum-stability" : "stable",
+  "prefer-stable" : true,
+  "config" : {
+    "platform" : {
+      "php" : "8.4"
+    },
+    "preferred-install" : {
+      "*" : "dist"
+    },
+    "allow-plugins" : {
+      "infection/extension-installer" : true
+    },
+    "sort-packages" : true
+  },
+  "require" : {
+    "php" : ">=8.4",
+    "ext-json" : "*"
+  },
+  "autoload" : {
+    "psr-4" : {
+      "ZdenekGebauer\\Ofn\\" : "src/"
+    }
+  },
+  "bin" : [
+    "bin/update-ofn.php"
+  ],
+  "require-dev" : {
+    "codeception/codeception" : "^5.4",
+    "codeception/module-asserts" : "^3.3",
+    "infection/codeception-adapter" : "^0.4",
+    "infection/infection" : "^0.35",
+    "opis/json-schema" : "^2.6",
+    "phpstan/phpstan" : "^2.4",
+    "phpstan/phpstan-deprecation-rules" : "^2.0",
+    "phpstan/phpstan-strict-rules" : "^2.1",
+    "rector/rector" : "^2.9",
+    "shipmonk/composer-dependency-analyser" : "^1.8",
+    "symplify/easy-coding-standard" : "^13.3"
+  },
+  "suggest" : {
+    "opis/json-schema" : "Checks generated documents against the official JSON schemas (^2.6)"
+  }
+}

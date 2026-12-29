@@ -1,0 +1,32 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "testFramework": "codeception",
+    "tmpDir": "build/cache/infection",
+    "logs": {
+        "text": "build/reports/infection.txt",
+        "html": "build/reports/infection.html",
+        "summary": "build/reports/infection-summary.txt"
+    },
+    "minMsi": 100,
+    "minCoveredMsi": 100,
+    "mutators": {
+        "@default": true,
+        // the origin only moves the computation closer to zero, any position of the ring gives the same area
+        "IncrementInteger": {
+            "ignore": ["ZdenekGebauer\\Ofn\\Internal\\Rule\\GeometryRule::signedArea"]
+        },
+        // the nullable resolver is only a matter of types, the validator creates it by default
+        "NullSafeMethodCall": {
+            "ignore": ["ZdenekGebauer\\Ofn\\Internal\\OfficialSchemas::__construct"]
+        },
+        // attributes are written without named arguments, array_values only proves the type list
+        "UnwrapArrayValues": {
+            "ignore": ["ZdenekGebauer\\Ofn\\Attribute\\*::__construct"]
+        }
+    }
+}

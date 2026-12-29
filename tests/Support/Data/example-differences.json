@@ -1,0 +1,136 @@
+{
+    "adresy/2.jsonld": {
+        "reason": "Schéma klíč nezná.",
+        "errors": [
+            "[0] missing /poznámka"
+        ]
+    },
+    "digitální-objekty/2.jsonld": {
+        "reason": "Klíč \"stát\" schéma nezná.",
+        "errors": [
+            "[0] missing /poskytovatel/0/stát"
+        ]
+    },
+    "digitální-objekty/3.jsonld": {
+        "reason": "Správný klíč je \"licence_autorského_díla\".",
+        "errors": [
+            "[0] missing /podmínky_užití/licence_autorské_dílo"
+        ]
+    },
+    "kontakty/2.jsonld": {
+        "reason": "Schéma klíč nezná.",
+        "errors": [
+            "[0] missing /telegram"
+        ]
+    },
+    "lidé-a-osoby/2.jsonld": {
+        "reason": "Schéma klíč nezná.",
+        "errors": [
+            "[0] missing /poznámka"
+        ]
+    },
+    "lidé-a-osoby/4.jsonld": {
+        "reason": "Schéma klíč nezná.",
+        "errors": [
+            "[0] missing /poznámka"
+        ]
+    },
+    "nádoby-na-tříděný-odpad/3.jsonld": {
+        "reason": "Druh odpadu není pole, umístění a adresa nemají klíč \"typ\".",
+        "errors": [
+            "[0] changed /typ_tříděného_odpadu",
+            "[0] added /stanoviště_pro_nádoby/0/umístění/adresa/typ",
+            "[0] added /stanoviště_pro_nádoby/0/umístění/typ",
+            "[1] changed /typ_tříděného_odpadu",
+            "[1] added /stanoviště_pro_nádoby/0/umístění/adresa/typ",
+            "[1] added /stanoviště_pro_nádoby/0/umístění/typ"
+        ]
+    },
+    "sběrné-dvory/1.jsonld": {
+        "reason": "Správný klíč je \"kontejner\".",
+        "errors": [
+            "[0] missing /Kontejner"
+        ]
+    },
+    "sběrné-dvory/2.jsonld": {
+        "reason": "Částka nemá jednotku.",
+        "errors": [
+            "[0] missing /kontejner/0/poplatek/0/cena/0/jednotka",
+            "[0] missing /kontejner/1/poplatek/0/cena/0/jednotka",
+            "[0] missing /kontejner/2/poplatek/0/cena/0/jednotka"
+        ]
+    },
+    "sběrné-dvory/3.jsonld": {
+        "reason": "Částka nemá jednotku. Jeden poplatek nemá klíč \"typ\" a místo \"typ_odpadu\" má \"odpad\".",
+        "errors": [
+            "[0] missing /kontejner/0/poplatek/0/cena/0/jednotka",
+            "[0] changed /kontejner/1/poplatek/0/typ_odpadu",
+            "[0] missing /kontejner/1/poplatek/0/odpad",
+            "[0] missing /kontejner/1/poplatek/0/cena/0/jednotka",
+            "[0] added /kontejner/1/poplatek/0/typ",
+            "[0] missing /kontejner/2/poplatek/0/cena/0/jednotka",
+            "[1] missing /kontejner/0/poplatek/0/cena/0/jednotka",
+            "[1] missing /kontejner/1/poplatek/0/cena/0/jednotka",
+            "[1] missing /kontejner/2/poplatek/0/cena/0/jednotka"
+        ]
+    },
+    "sportoviště/2.jsonld": {
+        "reason": "Bezbariérovost má klíč \"okamžik_mapování\", ne \"datum_mapování\", a fotografie patří do příloh.",
+        "errors": [
+            "[0] missing /bezbariérovost/datum_mapování",
+            "[0] missing /bezbariérovost/fotografie"
+        ]
+    },
+    "sportoviště/3.jsonld": {
+        "reason": "Bezbariérovost má klíč \"okamžik_mapování\", ne \"datum_mapování\", a fotografie patří do příloh.",
+        "errors": [
+            "[0] missing /bezbariérovost/datum_mapování",
+            "[0] missing /bezbariérovost/fotografie",
+            "[1] missing /bezbariérovost/datum_mapování",
+            "[1] missing /bezbariérovost/fotografie"
+        ]
+    },
+    "turistické-cíle/2.jsonld": {
+        "reason": "Bezbariérovost má klíč \"okamžik_mapování\", ne \"datum_mapování\", a fotografie patří do příloh.",
+        "errors": [
+            "[0] missing /bezbariérovost/datum_mapování",
+            "[0] missing /bezbariérovost/fotografie"
+        ]
+    },
+    "turistické-cíle/3.jsonld": {
+        "reason": "Bezbariérovost má klíč \"okamžik_mapování\", ne \"datum_mapování\", a fotografie patří do příloh.",
+        "errors": [
+            "[0] missing /bezbariérovost/datum_mapování",
+            "[0] missing /bezbariérovost/fotografie",
+            "[1] missing /bezbariérovost/datum_mapování",
+            "[1] missing /bezbariérovost/fotografie"
+        ]
+    },
+    "události/2.jsonld": {
+        "reason": "Bezbariérovost má klíč \"okamžik_mapování\", ne \"datum_mapování\", a fotografie patří do příloh.",
+        "errors": [
+            "[0] missing /bezbariérovost/datum_mapování",
+            "[0] missing /bezbariérovost/fotografie"
+        ]
+    },
+    "úřední-desky/2.jsonld": {
+        "reason": "Příklad vlastního klíče, který norma nedefinuje.",
+        "errors": [
+            "[0] missing /informace/0/odbor"
+        ]
+    },
+    "úřední-desky/3.jsonld": {
+        "reason": "Příklad vlastního klíče, který norma nedefinuje.",
+        "errors": [
+            "[0] missing /informace/1/odbor"
+        ]
+    },
+    "úřední-desky/4.jsonld": {
+        "reason": "Příklad vlastního klíče, který norma nedefinuje. Klíč \"crs\" zrušil RFC 7946, správný klíč typu čísla je \"typ_čísla_domovního\".",
+        "errors": [
+            "[0] missing /informace/1/umístění/0/geometrie/crs",
+            "[0] missing /informace/1/umístění/1/adresa/typ_so",
+            "[0] missing /informace/1/odbor"
+        ]
+    }
+}

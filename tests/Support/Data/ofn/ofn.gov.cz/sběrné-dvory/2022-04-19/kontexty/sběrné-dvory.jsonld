@@ -1,0 +1,71 @@
+{
+    "@context": {
+        "@version": 1.1,
+        "@import": "https://ofn.gov.cz/věc/2020-07-01/kontexty/věc.jsonld",
+        "@propagate": true,
+		"veřejná-místa": "https://slovník.gov.cz/generický/veřejná-místa/pojem/",
+        "sběrné-dvory": "https://slovník.gov.cz/datový/sběrné-dvory/pojem/",
+        "Umístění": "dcterms:Location",
+        "Sběrný dvůr": {
+            "@id": "schema:RecyclingCenter",
+            "@context": {
+				"@version": 1.1,
+				"@import": "https://ofn.gov.cz/umístění/2020-07-01/kontexty/umístění.jsonld",
+                "podmínky_užití": {
+                    "@id": "sběrné-dvory:má-podmínky-užití",
+                    "@container": "@language"
+                },
+                "provozovatel": {
+                    "@id": "veřejná-místa:má-provozovatele",
+                    "@context": "https://ofn.gov.cz/lidé-a-osoby/2020-07-01/kontexty/člověk-či-osoba.jsonld"
+				},
+				"umístění": "@nest",
+				"kontakt": {
+					"@id": "veřejná-místa:má-kontakt",
+					"@context": "https://ofn.gov.cz/kontakty/2020-07-01/kontexty/kontakt.jsonld"
+				},
+				"otevírací_doba": {
+					"@id": "veřejná-místa:má-otevírací-dobu",
+					"@context": "https://ofn.gov.cz/časová-specifikace/2020-07-01/kontexty/časová-specifikace.jsonld"
+				},
+                "kontejner": {
+                    "@id": "sběrné-dvory:má-kontejner",
+                    "@context": {
+                        "Kontejner": {
+                            "@id": "sběrné-dvory:kontejner",
+                            "@context": {
+                                "@version": 1.1,
+                                "typ_odpadu": {
+                                    "@id": "sběrné-dvory:typ-odpadu",
+                                    "@type": "@id"
+                                },
+                                "omezení": {
+                                    "@id": "sběrné-dvory:má-omezení",
+                                    "@context": "https://ofn.gov.cz/základní-datové-typy/2020-07-01/kontexty/množství.jsonld"
+                                },
+                                "poplatek": {
+                                    "@id": "sběrné-dvory:má-poplatek",
+                                    "@context": {
+										"Poplatek": {
+											"@id": "sběrné-dvory:poplatek",
+											"@context": {
+												"typ_odpadu": {
+													"@id": "sběrné-dvory:typ-odpadu",
+													"@type": "@id"
+												},
+												"cena": {
+													"@id": "sběrné-dvory:má-cenu",
+													"@context": "https://ofn.gov.cz/základní-datové-typy/2020-07-01/kontexty/částka.jsonld"
+												}
+											}
+										}
+									}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
